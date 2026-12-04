@@ -181,8 +181,12 @@ tool, for example `sqlite3 data/servicedesk.db "select * from tickets"`.
 ### Demo prompt 1: investigate and raise a ticket (with approval)
 
 ```powershell
-make agent
-> Priya Sharma says Outlook keeps crashing on her laptop and she has a client call in an hour. Please help.
+make agent p="Priya Sharma says Outlook keeps crashing on her laptop and she has a client call in an hour. Please help."
+```
+
+The agent pauses for approval before it raises the ticket. Type `y`:
+
+```text
 Approve create_ticket for Priya Sharma (E-1001): "Outlook keeps crashing on laptop; client call in 1 hour" P2, KB-112? [y/N] y
 ...
 Ticket: SD-1043 created with priority P2 due to the client call in 1 hour.
