@@ -5,6 +5,15 @@ A local proof of concept: a **Microsoft Agent Framework** agent (.NET 10) calls 
 **Langfuse** through an **OpenTelemetry Collector**. Everything runs in Docker Compose and is
 controlled with `make`.
 
+![Architecting end-to-end observability at the AI gateway: agents orchestrated with Microsoft Agent Framework send requests through agentgateway, which routes to LLMs and MCP tools and emits OpenTelemetry to Langfuse for tracing and evaluation](docs/sreday-2.png)
+
+### Local architecture
+
+![Local architecture: the Service Desk Agent on the Windows host calls agentgateway on :8080 and sends telemetry to the otel-collector on :4317; agentgateway routes to Azure OpenAI and exports OTLP to the collector, which forwards to Langfuse (web :3000, worker, postgres, clickhouse, redis, minio) in Docker Compose](docs/sreday-1.png)
+
+<details>
+<summary>Text version of the diagram</summary>
+
 ```
  HOST (Windows)                         DOCKER COMPOSE project "agentgateway-langfuse"
  +--------------------+                +---------------------------------------------------------+
@@ -18,6 +27,8 @@ controlled with `make`.
                                        |    +--> postgres  clickhouse  redis  minio (:9090)      |
                                        +---------------------------------------------------------+
 ```
+
+</details>
 
 ## Prerequisites
 
